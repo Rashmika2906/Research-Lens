@@ -27,13 +27,20 @@ np.save("data/vectors.npy", vectors)
 with open("data/chunks.json", "w", encoding="utf-8") as f:
     json.dump(chunks, f, ensure_ascii=False, indent=2)
 
-# 5. Ask a question and find the closest chunks
-question = "What is the main contribution of this paper?"
-q_vec = model.encode(question)
-scores = util.cos_sim(q_vec, vectors)[0]
-top = scores.topk(3)
+# 5. Ask several questions and compare
+questions = [
+    "What is the main contribution of this paper?",
+    "What dataset was used?",
+    "What accuracy did the proposed model achieve?",
+    "What is quantum machine learning?",
+]
 
-for score, idx in zip(top.values, top.indices):
-    i = int(idx)
-    print(f"\nChunk {i} | score {score:.3f}")
-    print(chunks[i])
+for question in questions:
+    q_vec = model.encode(question)
+    scores = util.cos_sim(q_vec, vectors)[0]
+    top = scores.topk(3)
+    print("\n==========", question)
+    for score, idx in zip(top.values, top.indices):
+        i = int(idx)
+        print(f"Chunk {i} | score {score:.3f}")
+        print(chunks[i][:200])   # first 200 characters only
