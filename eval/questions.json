@@ -1,0 +1,10 @@
+[
+  {"question": "What is quantum machine learning?", "keyword": "parameterized quantum circuits"},
+  {"question": "What accuracy does PQTR-StrokeNet achieve?", "keyword": "97.26"},
+  {"question": "What is the conclusion about PQTR-StrokeNet?", "keyword": "PQTR-StrokeNet is able to"},
+  {"question": "What does uncertainty estimation help with?", "keyword": "dubious results"},
+  {"question": "What does the Explainable AI module generate?", "keyword": "influential MRI areas"},
+  {"question": "How is the fused representation encoded into quantum states?", "keyword": "rotation-based quantum"},
+  {"question": "Which clinical factors does the model find important for stroke outcome?", "keyword": "lesion volume"},
+  {"question": "How does the model perform at 7, 30 and 90 days?", "keyword": "90 Days"}
+]
