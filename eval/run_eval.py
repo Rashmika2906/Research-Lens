@@ -12,15 +12,18 @@ vectors = {name: model.encode(ch) for name, ch in strategies.items()}
 with open("eval/questions.json", encoding="utf-8") as f:
     questions = json.load(f)
 
-# 3. score each strategy with hit@3
+# 3. score each strategy with three search methods
+from retrieve import Retriever
+
 for name, ch in strategies.items():
-    hits = 0
+    r = Retriever(ch)
     print(f"\n===== {name} ({len(ch)} chunks) =====")
-    for item in questions:
-        q_vec = model.encode(item["question"])
-        scores = util.cos_sim(q_vec, vectors[name])[0]
-        top3 = scores.topk(3).indices.tolist()
-        found = any(item["keyword"].lower() in ch[i].lower() for i in top3)
-        hits += found
-        print("HIT " if found else "MISS", "|", item["question"])
-    print(f"hit@3 = {hits}/{len(questions)}")
+    for method in ["meaning_search", "keyword_search", "hybrid_search"]:
+        hits = 0
+        for item in questions:
+            top3 = getattr(r, method)(item["question"], 3)
+            found = any(item["keyword"].lower() in ch[i].lower() for i in top3)
+            hits += found
+            if not found:
+                print("  MISS |", method, "|", item["question"])
+        print(f"{method}: hit@3 = {hits}/{len(questions)}")
