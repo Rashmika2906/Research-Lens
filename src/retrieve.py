@@ -1,8 +1,7 @@
 import re
 import numpy as np
 from rank_bm25 import BM25Okapi
-from sentence_transformers import util
-from utils import model
+from vector_store import build_index, search
 
 def tokenize(text):
     # lowercase words and numbers; keeps 97.26 and pqtr-strokenet as single tokens
@@ -11,12 +10,11 @@ def tokenize(text):
 class Retriever:
     def __init__(self, chunks):
         self.chunks = chunks
-        self.vectors = model.encode(chunks)                       # meaning index
-        self.bm25 = BM25Okapi([tokenize(c) for c in chunks])      # keyword index
+        self.index = build_index(chunks)                         # meaning index
+        self.bm25 = BM25Okapi([tokenize(c) for c in chunks])     # keyword index
 
     def meaning_search(self, question, k=3):
-        scores = util.cos_sim(model.encode(question), self.vectors)[0]
-        return scores.topk(k).indices.tolist()
+        return search(self.index, question, k)
 
     def keyword_search(self, question, k=3):
         scores = self.bm25.get_scores(tokenize(question))
