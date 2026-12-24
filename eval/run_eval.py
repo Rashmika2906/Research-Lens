@@ -12,17 +12,23 @@ vectors = {name: model.encode(ch) for name, ch in strategies.items()}
 with open("eval/questions.json", encoding="utf-8") as f:
     questions = json.load(f)
 
-# 3. score each strategy with three search methods
+# 3. score each strategy with four search methods
 from retrieve import Retriever
+from rerank import rerank
 
 for name, ch in strategies.items():
     r = Retriever(ch)
     print(f"\n===== {name} ({len(ch)} chunks) =====")
-    for method in ["meaning_search", "keyword_search", "hybrid_search"]:
+    for method in ["meaning_search", "keyword_search", "hybrid_search", "hybrid_rerank"]:
         hits = 0
         for item in questions:
-            top3 = getattr(r, method)(item["question"], 3)
-            found = any(item["keyword"].lower() in ch[i].lower() for i in top3)
+            if method == "hybrid_rerank":
+                ids = r.hybrid_search(item["question"], 10)
+                top3 = rerank(item["question"], [ch[i] for i in ids], 3)
+            else:
+                ids = getattr(r, method)(item["question"], 3)
+                top3 = [ch[i] for i in ids]
+            found = any(item["keyword"].lower() in text.lower() for text in top3)
             hits += found
             if not found:
                 print("  MISS |", method, "|", item["question"])
