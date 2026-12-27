@@ -12,6 +12,15 @@ vectors = {name: model.encode(ch) for name, ch in strategies.items()}
 with open("eval/questions.json", encoding="utf-8") as f:
     questions = json.load(f)
 
+from pypdf import PdfReader
+from utils import clean_text
+
+pages = []
+for p in PdfReader("papers/paper1.pdf").pages:
+    t = p.extract_text() or ""
+    if t.strip():
+        pages += build_strategies(clean_text(t))["Strategy 2 (sentences)"]
+strategies["Page by page (app)"] = pages
 # 3. score each strategy with four search methods
 from retrieve import Retriever
 from rerank import rerank
