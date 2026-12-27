@@ -6,5 +6,6 @@
   {"question": "What does the Explainable AI module generate?", "keyword": "influential MRI areas"},
   {"question": "How is the fused representation encoded into quantum states?", "keyword": "rotation-based quantum"},
   {"question": "Which clinical factors does the model find important for stroke outcome?", "keyword": "lesion volume"},
-  {"question": "How does the model perform at 7, 30 and 90 days?", "keyword": "90 Days"}
+  {"question": "How does the model perform at 7, 30 and 90 days?", "keyword": "90 Days"},
+  {"question": "What accuracy does PQTR-StrokeNet achieve?", "keyword": "97.26"}
 ]
