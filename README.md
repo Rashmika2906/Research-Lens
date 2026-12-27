@@ -57,4 +57,4 @@ streamlit run src/app.py
 
 ## Screenshots
 
-![Home page](reasearch-lenss.png)
+![Home page](research-lenss.png)
