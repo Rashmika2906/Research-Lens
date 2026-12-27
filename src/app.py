@@ -85,7 +85,7 @@ def pick(q):
     st.session_state.q = q
 
 pdf = st.file_uploader("📄 Upload your paper", type="pdf", on_change=reset)
-st.caption("Parts of your PDF are sent to Groq, so avoid private files.")
+st.caption("Based on selected parts of the paper.")
 if not pdf:
     st.markdown("""<div class="cards">
 <div class="card"><div>💬</div><b>Ask</b><br>Answers with page numbers</div>
@@ -166,5 +166,7 @@ with viva:
                 "score like 7/10, then what was right and what was missed.",
                 f"Text: {part}\nQuestion: {q}\nAnswer: {mine}")
             st.markdown(result)
-            if result.startswith(("8/10", "9/10", "10/10")):
+            import re
+            m = re.search(r"(\d+)\s*/\s*10", result)
+            if m and int(m.group(1)) >= 8:
                 st.balloons()
