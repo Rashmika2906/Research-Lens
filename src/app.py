@@ -14,6 +14,30 @@ st.markdown("""<style>
 <div class="hero"><h1>✦ Research Lens</h1>
 <p>Drop any research paper. Get answers with receipts.</p></div>""",
 unsafe_allow_html=True)
+st.markdown("""<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&display=swap');
+.hero {background:linear-gradient(135deg,#722F37,#4a1c23,#8d4650,#722F37);
+background-size:300% 300%;animation:flow 8s ease infinite;padding:55px 20px;}
+.hero h1 {font-family:'Playfair Display',serif;font-size:3.2rem;}
+.deco {position:fixed;color:#722F37;opacity:.3;font-size:3rem;pointer-events:none;animation:float 6s ease-in-out infinite;}
+.ticker {overflow:hidden;white-space:nowrap;background:#B7A89A;border-radius:30px;padding:8px;margin-bottom:18px;}
+.ticker span {display:inline-block;color:#3B1F22;animation:slide 16s linear infinite;}
+.cards {display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:20px 0;}
+.card {background:#F6EFE1;border:2px solid #B7A89A;border-radius:22px;padding:20px;text-align:center;color:#3B1F22;transition:.3s;}
+.card:hover {transform:translateY(-8px) rotate(-1deg);border-color:#722F37;box-shadow:0 12px 24px #722F3740;}
+.card div {font-size:2.4rem;}
+[data-testid="stFileUploader"] section {border:2px dashed #722F37;border-radius:22px;background:#F6EFE1;}
+.stTabs [data-baseweb="tab"] {font-size:1.1rem;font-weight:700;}
+@keyframes flow {50% {background-position:100% 50%;}}
+@keyframes float {50% {transform:translateY(-22px) rotate(25deg);}}
+@keyframes slide {from {transform:translateX(60%);} to {transform:translateX(-100%);}}
+</style>
+<span class="deco" style="top:18%;left:6%">✦</span>
+<span class="deco" style="top:35%;right:7%">☾</span>
+<span class="deco" style="bottom:14%;left:9%">🍂</span>
+<span class="deco" style="bottom:22%;right:10%">✧</span>
+<div class="ticker"><span>✦ Upload ✦ Ask ✦ Fact check ✦ Face the viva ✦ Every answer shows its page ✦</span></div>""",
+unsafe_allow_html=True)
 
 @st.cache_resource(show_spinner="📖 Reading the paper...", max_entries=3)
 def load(data):
@@ -63,8 +87,13 @@ def pick(q):
 pdf = st.file_uploader("📄 Upload your paper", type="pdf", on_change=reset)
 st.caption("Parts of your PDF are sent to Groq, so avoid private files.")
 if not pdf:
+    st.markdown("""<div class="cards">
+<div class="card"><div>💬</div><b>Ask</b><br>Answers with page numbers</div>
+<div class="card"><div>📌</div><b>Snapshot</b><br>The paper at a glance</div>
+<div class="card"><div>🕵️</div><b>Fact check</b><br>Test any claim</div>
+<div class="card"><div>🎤</div><b>Viva mode</b><br>Get quizzed and graded</div>
+</div>""", unsafe_allow_html=True)
     st.stop()
-
 data = pdf.getvalue()
 r = load(data)
 if r is None:
